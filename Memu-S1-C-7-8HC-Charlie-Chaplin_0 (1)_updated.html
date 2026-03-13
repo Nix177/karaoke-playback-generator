@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Karaoké - Charlie Chaplin Updated</title>
+    <style>
+        body {{ 
+            background: #000; 
+            color: #f8fafc; 
+            font-family: 'Inter', sans-serif; 
+            text-align: center; 
+            height: 100vh; 
+            margin:0; 
+            overflow:hidden; 
+            display:flex; 
+            flex-direction:column; 
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }}
+        #viewport {{ flex: 1; overflow: hidden; position: relative; }}
+        #track {{ 
+            padding: 50vh 0;
+            transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1); 
+            will-change: transform;
+            position: relative;
+        }}
+        .line {{ opacity: 0.3; font-size: 2.3rem; margin: 1.2rem 0; transition: all 0.5s; transform: scale(0.9); }}
+        .line.active {{ 
+            opacity: 1; color: #facc15; transform: scale(1.1); 
+            text-shadow: 0 0 30px rgba(250, 204, 21, 0.4); 
+        }}
+        .syl.active {{ text-shadow: 0 0 15px #facc15; font-weight: bold; color: #fff; }}
+        
+        #ball {{
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff3b30;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 59, 48, 0.8), inset -2px -2px 6px rgba(0,0,0,0.3);
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+            will-change: transform;
+            transform: translate3d(-100px, -100px, 0);
+        }}
+        #ball.visible {{ opacity: 1; transition: opacity 0.3s; }}
+        
+        #controls {{ position: fixed; bottom: 30px; width: 100%; display: flex; justify-content: center; gap: 15px; opacity: 0.1; transition: 0.6s; z-index: 1000; }}
+        #controls:hover {{ opacity: 1; }}
+        button {{ background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 10px 18px; border-radius: 30px; cursor: pointer; backdrop-filter: blur(10px); }}
+        
+        #countdown {{ position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15rem; color: #facc15; opacity: 0; display: block; font-weight: 900; pointer-events:none; z-index: 50; transition: opacity 0.3s; }}
+        #countdown.visible {{ opacity: 0.6; }}
+    </style>
+</head>
+<body>
+    <div id="countdown"></div>
+    <div id="ball"></div>
+    <div id="viewport"><div id="track"></div></div>
+    <div id="controls">
+        <button onclick="audio.currentTime -= 5">⏪ 5s</button>
+        <button id="playBtn">⏯️ Play/Pause</button>
+        <button id="toggleBallBtn">🔴 Balle: ON</button>
+        <button onclick="audio.currentTime += 5">⏩ 5s</button>
+    </div>
+    <audio id="player" src="Memu-S1-C-7-8HC-Charlie-Chaplin_0.mp3"></audio>
+    <script>
+        const lyricsData = [[{"text":"Tu","space_after":true,"time":20.39},{"text":"as","space_after":true,"time":20.57},{"text":"l’air","space_after":true,"time":20.84},{"text":"d’un","space_after":true,"time":21.11},{"text":"va","space_after":false,"time":21.41},{"text":"ga","space_after":false,"time":21.68},{"text":"bond","space_after":true,"time":21.84}],[{"text":"A","space_after":false,"time":22.52},{"text":"vec","space_after":true,"time":22.83},{"text":"ton","space_after":true,"time":23.1},{"text":"grand","space_after":true,"time":23.39},{"text":"pan","space_after":false,"time":23.68},{"text":"ta","space_after":false,"time":23.96},{"text":"lon","space_after":true,"time":24.12}],[{"text":"Ta","space_after":true,"time":24.84},{"text":"canne,","space_after":true,"time":25.12},{"text":"ton","space_after":true,"time":25.4},{"text":"cha","space_after":false,"time":25.68},{"text":"peau","space_after":true,"time":25.98},{"text":"me","space_after":false,"time":26.25},{"text":"lon","space_after":true,"time":26.39}],[{"text":"Drôle","space_after":true,"time":27.14},{"text":"de","space_after":true,"time":27.43},{"text":"bon","space_after":false,"time":27.69},{"text":"homme","space_after":true,"time":27.97}],[{"text":"Tout","space_after":true,"time":29.03},{"text":"en","space_after":true,"time":29.31},{"text":"noir","space_after":true,"time":29.6},{"text":"et","space_after":true,"time":29.89},{"text":"blanc","space_after":true,"time":30.18}],[{"text":"Haut","space_after":true,"time":31.6},{"text":"comme","space_after":true,"time":31.86},{"text":"trois","space_after":true,"time":32.14},{"text":"pommes","space_after":true,"time":32.46}],[{"text":"Sur","space_after":true,"time":33.57},{"text":"le","space_after":true,"time":33.87},{"text":"grand","space_after":true,"time":34.13},{"text":"éc","space_after":false,"time":34.4},{"text":"ran","space_after":true,"time":34.68}],[{"text":"Tes","space_after":true,"time":36.17},{"text":"viei","space_after":false,"time":36.42},{"text":"lles","space_after":true,"time":36.7},{"text":"chau","space_after":false,"time":36.98},{"text":"ssures","space_after":true,"time":37.28},{"text":"trou","space_after":false,"time":37.55},{"text":"ées","space_after":true,"time":37.69}],[{"text":"Ves","space_after":false,"time":38.36},{"text":"te","space_after":true,"time":38.66},{"text":"courte","space_after":true,"time":38.96},{"text":"et","space_after":true,"time":39.26},{"text":"é","space_after":false,"time":39.55},{"text":"tri","space_after":false,"time":39.82},{"text":"quée","space_after":true,"time":39.98}],[{"text":"La","space_after":true,"time":40.7},{"text":"mous","space_after":false,"time":40.96},{"text":"ta","space_after":false,"time":41.25},{"text":"che","space_after":true,"time":41.52},{"text":"bien","space_after":true,"time":41.8},{"text":"tai","space_after":false,"time":42.06},{"text":"llée","space_after":true,"time":42.21}],[{"text":"Do","space_after":false,"time":42.96},{"text":"de","space_after":false,"time":43.23},{"text":"li","space_after":false,"time":43.5},{"text":"nant","space_after":true,"time":43.78}],[{"text":"Quand","space_after":true,"time":44.91},{"text":"tu","space_after":true,"time":45.18},{"text":"dé","space_after":false,"time":45.47},{"text":"am","space_after":false,"time":45.75},{"text":"bules","space_after":true,"time":46.05}],[{"text":"Te","space_after":true,"time":47.49},{"text":"dan","space_after":false,"time":47.77},{"text":"di","space_after":false,"time":48.03},{"text":"nant","space_after":true,"time":48.3}],[{"text":"Un","space_after":true,"time":49.45},{"text":"peu","space_after":true,"time":49.73},{"text":"ri","space_after":false,"time":49.98},{"text":"di","space_after":false,"time":50.26},{"text":"cule","space_after":true,"time":50.54}],[],[{"text":"Char","space_after":false,"time":52.03},{"text":"lie","space_after":true,"time":52.27},{"text":"Cha","space_after":false,"time":52.53},{"text":"plin","space_after":true,"time":52.83},{"text":"de","space_after":false,"time":53.7},{"text":"vant","space_after":true,"time":53.97},{"text":"la","space_after":true,"time":54.26},{"text":"ca","space_after":false,"time":54.52},{"text":"mé","space_after":false,"time":54.8},{"text":"ra","space_after":true,"time":55.08}],[{"text":"Sa","space_after":false,"time":56.54},{"text":"crée","space_after":true,"time":56.8},{"text":"bo","space_after":false,"time":57.1},{"text":"bine","space_after":true,"time":57.37},{"text":"sans","space_after":true,"time":58.23},{"text":"pa","space_after":false,"time":58.48},{"text":"roles","space_after":true,"time":58.77},{"text":"au","space_after":true,"time":59.06},{"text":"ci","space_after":false,"time":59.34},{"text":"né","space_after":false,"time":59.63},{"text":"ma","space_after":true,"time":59.79}],[{"text":"Char","space_after":false,"time":61.04},{"text":"lie","space_after":true,"time":61.31},{"text":"Chap","space_after":false,"time":61.62},{"text":"lin","space_after":true,"time":61.91},{"text":"tout","space_after":true,"time":62.75},{"text":"l’mon","space_after":false,"time":63.03},{"text":"de","space_after":true,"time":63.32},{"text":"t’a","space_after":false,"time":63.59},{"text":"ppelle","space_after":true,"time":63.88},{"text":"Char","space_after":false,"time":64.12},{"text":"lot","space_after":true,"time":64.39}],[{"text":"Dans","space_after":true,"time":65.29},{"text":"tes","space_after":true,"time":65.6},{"text":"films","space_after":true,"time":65.87},{"text":"tu","space_after":true,"time":66.17},{"text":"nous","space_after":true,"time":66.43},{"text":"fais","space_after":true,"time":66.72},{"text":"l’grand","space_after":true,"time":66.99},{"text":"nu","space_after":false,"time":67.28},{"text":"mé","space_after":false,"time":67.57},{"text":"ro","space_after":true,"time":67.85}],[],[{"text":"Ma","space_after":false,"time":70.1},{"text":"li","space_after":false,"time":70.38},{"text":"cieux","space_after":true,"time":70.67},{"text":"et","space_after":true,"time":70.98},{"text":"ma","space_after":false,"time":71.27},{"text":"la","space_after":false,"time":71.53},{"text":"droit","space_after":true,"time":71.69}],[{"text":"Jus","space_after":false,"time":72.38},{"text":"ti","space_after":false,"time":72.65},{"text":"cier","space_after":true,"time":72.94},{"text":"et","space_after":true,"time":73.23},{"text":"hors-","space_after":false,"time":73.5},{"text":"la-","space_after":false,"time":73.76},{"text":"loi","space_after":true,"time":73.94}],[{"text":"Même","space_after":true,"time":74.64},{"text":"ba","space_after":false,"time":74.92},{"text":"ga","space_after":false,"time":75.2},{"text":"rreur","space_after":true,"time":75.47},{"text":"quel","space_after":false,"time":75.79},{"text":"que","space_after":false,"time":76.03},{"text":"fois","space_after":true,"time":76.19}],[{"text":"Mé","space_after":false,"time":76.91},{"text":"lan","space_after":false,"time":77.19},{"text":"co","space_after":false,"time":77.49},{"text":"lique","space_after":true,"time":77.77}],[{"text":"Tell’","space_after":false,"time":78.85},{"text":"ment","space_after":true,"time":79.12},{"text":"é","space_after":false,"time":79.42},{"text":"mou","space_after":false,"time":79.71},{"text":"vant","space_after":true,"time":80.01}],[{"text":"«Mé","space_after":false,"time":0},{"text":"lan","space_after":false,"time":0},{"text":"co","space_after":false,"time":0},{"text":"mique»","space_after":true,"time":0}],[{"text":"Bur","space_after":false,"time":83.39},{"text":"lesque,","space_after":true,"time":83.69},{"text":"boul’","space_after":false,"time":83.99},{"text":"ver","space_after":false,"time":84.26},{"text":"sant","space_after":true,"time":84.53}],[{"text":"Sous","space_after":true,"time":85.97},{"text":"le","space_after":true,"time":86.25},{"text":"feux","space_after":true,"time":86.51},{"text":"des","space_after":true,"time":86.79},{"text":"pro","space_after":false,"time":87.08},{"text":"jec","space_after":false,"time":87.36},{"text":"teurs","space_after":true,"time":87.51}],[{"text":"Dans","space_after":true,"time":88.21},{"text":"«","space_after":true,"time":88.49},{"text":"Le","space_after":true,"time":88.79},{"text":"Kid","space_after":true,"time":89},{"text":"»,","space_after":true,"time":89.15},{"text":"«","space_after":true,"time":89.34},{"text":"Le","space_after":true,"time":89.52},{"text":"Dic","space_after":false,"time":89.64},{"text":"ta","space_after":false,"time":89.75},{"text":"teur","space_after":true,"time":89.89},{"text":"»","space_after":true,"time":90.24}],[{"text":"Tu","space_after":true,"time":90.53},{"text":"pro","space_after":false,"time":90.78},{"text":"voques","space_after":true,"time":91.03},{"text":"les","space_after":true,"time":91.32},{"text":"rires,","space_after":true,"time":91.6},{"text":"les","space_after":true,"time":91.87},{"text":"pleurs","space_after":true,"time":92.02}],[{"text":"Mer","space_after":false,"time":92.77},{"text":"ci","space_after":true,"time":93.03},{"text":"l’ar","space_after":false,"time":93.33},{"text":"tiste","space_after":true,"time":93.62}],[{"text":"Pour","space_after":true,"time":94.72},{"text":"tou","space_after":false,"time":95.01},{"text":"jours","space_after":true,"time":95.28},{"text":"en","space_after":true,"time":95.58},{"text":"scène","space_after":true,"time":95.87}],[{"text":"Pe","space_after":false,"time":97.28},{"text":"tit","space_after":true,"time":97.54},{"text":"clown","space_after":true,"time":97.83},{"text":"triste","space_after":true,"time":97.98}],[{"text":"De","space_after":true,"time":98.19},{"text":"nos","space_after":true,"time":99.47},{"text":"«","space_after":true,"time":99.8},{"text":"Temps","space_after":true,"time":100.09},{"text":"Mo","space_after":false,"time":100.41},{"text":"dernes","space_after":true,"time":100.64},{"text":"»","space_after":true,"time":100.88},{"text":"Char","space_after":false,"time":101.76},{"text":"lie","space_after":true,"time":102.07},{"text":"Cha","space_after":false,"time":102.37},{"text":"plin","space_after":true,"time":102.65},{"text":"de","space_after":false,"time":103.5},{"text":"vant","space_after":true,"time":103.78},{"text":"la","space_after":true,"time":104.07},{"text":"ca","space_after":false,"time":104.34},{"text":"mé","space_after":false,"time":104.62},{"text":"ra","space_after":true,"time":104.92}],[{"text":"Sa","space_after":false,"time":106.33},{"text":"crée","space_after":true,"time":106.62},{"text":"bo","space_after":false,"time":106.88},{"text":"bine","space_after":true,"time":107.19},{"text":"sans","space_after":true,"time":108.07},{"text":"pa","space_after":false,"time":108.34},{"text":"roles","space_after":true,"time":108.61},{"text":"au","space_after":true,"time":108.87},{"text":"ci","space_after":false,"time":109.15},{"text":"né","space_after":false,"time":109.43},{"text":"ma","space_after":true,"time":109.59}],[{"text":"Char","space_after":false,"time":0},{"text":"lie","space_after":true,"time":0},{"text":"Cha","space_after":false,"time":0},{"text":"plin","space_after":true,"time":0},{"text":"tout","space_after":true,"time":0},{"text":"l’monde","space_after":true,"time":0},{"text":"t’a","space_after":false,"time":0},{"text":"ppelle","space_after":true,"time":0},{"text":"Char","space_after":false,"time":0},{"text":"lot","space_after":true,"time":0}],[{"text":"Dans","space_after":true,"time":115.05},{"text":"tes","space_after":true,"time":115.37},{"text":"films","space_after":true,"time":115.64},{"text":"tu","space_after":true,"time":115.95},{"text":"nous","space_after":true,"time":116.22},{"text":"fais","space_after":true,"time":116.49},{"text":"l’grand","space_after":true,"time":116.79},{"text":"nu","space_after":false,"time":117.08},{"text":"mé","space_after":false,"time":117.35},{"text":"ro","space_after":true,"time":117.65}]];
+        const audio = document.getElementById('player');
+        const track = document.getElementById('track');
+        const ball = document.getElementById('ball');
+        const countdownEl = document.getElementById('countdown');
+        const toggleBallBtn = document.getElementById('toggleBallBtn');
+
+        window.ballEnabled = true;
+        toggleBallBtn.onclick = () => {
+            window.ballEnabled = !window.ballEnabled;
+            toggleBallBtn.innerHTML = window.ballEnabled ? "🔴 Balle: ON" : "⚪ Balle: OFF";
+            if (!window.ballEnabled) ball.classList.remove('visible');
+        };
+        
+        let currentLineIndex = -1;
+        const lineElements = [];
+        const allSyllablesFlat = [];
+
+        // Build UI
+        lyricsData.forEach((line, lIdx) => {{
+            const div = document.createElement('div');
+            div.className = 'line';
+            div.id = 'line-' + lIdx;
+            line.forEach((s, sIdx) => {{
+                const span = document.createElement('span');
+                span.className = 'syl';
+                span.id = `syl-${{lIdx}}-${{sIdx}}`;
+                span.innerHTML = s.text + (s.space_after ? ' ' : '');
+                div.appendChild(span);
+                if (s.time > 0) {{
+                    allSyllablesFlat.push({{ time: s.time, element: span, lineIndex: lIdx, sylIndex: sIdx }});
+                }}
+            }});
+            track.appendChild(div);
+            lineElements.push(div);
+        }});
+
+        function cacheSyllablePositions() {{
+            allSyllablesFlat.forEach(item => {{
+                const rect = item.element.getBoundingClientRect();
+                item.cachedX = rect.left + (rect.width / 2);
+                item.cachedY = rect.top - 20;
+            }});
+        }}
+
+        function updateLinePosition(index) {{
+            if (index < 0 || index >= lineElements.length) return;
+            const activeLine = lineElements[index];
+            const offset = activeLine.offsetTop;
+            track.style.transform = `translateY(-${{offset}}px)`;
+            lineElements.forEach((el, i) => {{
+                el.classList.toggle('active', i === index);
+            }});
+            setTimeout(cacheSyllablePositions, 300);
+        }}
+
+        function update() {{
+            const now = audio.currentTime;
+            
+            // Countdown (First syllable time based)
+            let firstTime = allSyllablesFlat.length > 0 ? allSyllablesFlat[0].time : 999;
+            const diff = firstTime - now;
+            if (diff > 0 && diff <= 3) {{
+                countdownEl.innerText = Math.ceil(diff);
+                countdownEl.classList.add('visible');
+            } else {{
+                countdownEl.classList.remove('visible');
+            }}
+
+            // Find active
+            let activeSyl = null;
+            for (let i = allSyllablesFlat.length - 1; i >= 0; i--) {{
+                if (now >= allSyllablesFlat[i].time) {{
+                    activeSyl = allSyllablesFlat[i];
+                    break;
+                }}
+            }}
+
+            if (activeSyl) {{
+                if (activeSyl.lineIndex !== currentLineIndex) {{
+                    currentLineIndex = activeSyl.lineIndex;
+                    updateLinePosition(currentLineIndex);
+                }}
+                
+                lyricsData[currentLineIndex].forEach((_, sIdx) => {{
+                    const span = document.getElementById(`syl-${{currentLineIndex}}-${{sIdx}}`);
+                    span.classList.toggle('active', sIdx <= activeSyl.sylIndex);
+                }});
+                
+                if (window.ballEnabled !== false) {
+                    ball.classList.add('visible');
+                    ball.style.transform = `translate3d(${{activeSyl.cachedX}}px, ${{activeSyl.cachedY}}px, 0)`;
+                } else {
+                    ball.classList.remove('visible');
+                }
+            }} else {{
+                ball.classList.remove('visible');
+                if (currentLineIndex === -1 && lineElements.length > 0) {{
+                    currentLineIndex = 0;
+                    updateLinePosition(0);
+                }}
+            }}
+            requestAnimationFrame(update);
+        }}
+
+        document.getElementById('playBtn').onclick = () => {{
+            if (audio.paused) audio.play(); else audio.pause();
+        }};
+        
+        audio.onplay = () => {{
+            cacheSyllablePositions();
+            requestAnimationFrame(update);
+        }};
+        
+        window.onresize = cacheSyllablePositions;
+        
+        // Start
+        setTimeout(() => {{
+            updateLinePosition(0);
+        }}, 500);
+    </script>
+</body>
+</html>

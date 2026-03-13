@@ -1,0 +1,88 @@
+2026-02-23 10:55:11,721 ERROR [CharlieChaplin_page1]              IOUtils.java:278  | Unmapping is not supported.
+java.lang.reflect.InaccessibleObjectException: Unable to make public jdk.internal.ref.Cleaner java.nio.DirectByteBuffer.cleaner() accessible: module java.base does not "opens java.nio" to unnamed module @1da2cb77
+	at java.base/java.lang.reflect.AccessibleObject.throwInaccessibleObjectException(Unknown Source)
+	at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(Unknown Source)
+	at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(Unknown Source)
+	at java.base/java.lang.reflect.Method.checkCanSetAccessible(Unknown Source)
+	at java.base/java.lang.reflect.Method.setAccessible(Unknown Source)
+	at org.apache.pdfbox.io.IOUtils.unmapper(IOUtils.java:244)
+	at java.base/java.security.AccessController.doPrivileged(Unknown Source)
+	at org.apache.pdfbox.io.IOUtils.<clinit>(IOUtils.java:69)
+	at org.apache.pdfbox.Loader.loadPDF(Loader.java:378)
+	at org.audiveris.omr.image.ImageLoading.getPdfLoader(ImageLoading.java:159)
+	at org.audiveris.omr.image.ImageLoading.getLoader(ImageLoading.java:209)
+	at org.audiveris.omr.sheet.Book.createStubs(Book.java:555)
+	at org.audiveris.omr.CLI$ProcessingTask.processBook(CLI.java:831)
+	at org.audiveris.omr.CLI$CliTask.call(CLI.java:505)
+	at org.audiveris.omr.Main.runBatchTasks(Main.java:358)
+	at org.audiveris.omr.Main.main(Main.java:260)
+	at Audiveris.main(Audiveris.java:50)
+2026-02-23 10:55:11,754 INFO [CharlieChaplin_page1]                 Book.java:560  | 1 sheet in C:\Users\nicol\Downloads\musique charlie\CharlieChaplin_page1.pdf
+2026-02-23 10:55:11,890 INFO []                 Book.java:2577 | Stored /book.xml
+2026-02-23 10:55:11,890 INFO []                 Book.java:2537 | Book stored as C:\Users\nicol\Downloads\musique charlie\CharlieChaplin_page1.omr
+2026-02-23 10:55:11,894 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1]
+2026-02-23 10:55:11,895 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | LOAD
+2026-02-23 10:55:12,422 INFO [CharlieChaplin_page1]            SheetStub.java:1273 | Loaded image #1 2480x3507 from C:\Users\nicol\Downloads\musique charlie\CharlieChaplin_page1.pdf
+2026-02-23 10:55:12,426 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | BINARY
+2026-02-23 10:55:13,080 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | SCALE
+2026-02-23 10:55:13,104 INFO [CharlieChaplin_page1]         ScaleBuilder.java:241  | Beam  guessed height:  8 -- 0.50 of 15 interline
+2026-02-23 10:55:13,105 INFO [CharlieChaplin_page1]         ScaleBuilder.java:264  | Beam measured height:  9 -- 0.40 of [5..15] range at 587% of needed quorum
+2026-02-23 10:55:13,106 INFO [CharlieChaplin_page1]            ScaleStep.java:65   | Scale{ interline(18,18,18) line(2,2,3) beam(9)}
+2026-02-23 10:55:13,106 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | GRID
+2026-02-23 10:55:13,498 INFO [CharlieChaplin_page1]       LinesRetriever.java:1500 | Global slope: 0.00000
+2026-02-23 10:55:13,536 INFO [CharlieChaplin_page1]    ClustersRetriever.java:326  | Retrieved raw line clusters: 9 of sizes [5] with interline(18,18,18)
+2026-02-23 10:55:13,718 INFO [CharlieChaplin_page1]            PeakGraph.java:310  | Systems: #1[1] #2[2] #3[3] #4[4] #5[5] #6[6] #7[7] #8[8] #9[9]
+2026-02-23 10:55:14,146 INFO [CharlieChaplin_page1]        SystemManager.java:134  | Indentation detected for system #1
+2026-02-23 10:55:14,147 INFO [CharlieChaplin_page1]        SystemManager.java:779  | 1 part along 9 systems
+2026-02-23 10:55:14,148 INFO [CharlieChaplin_page1]                 Book.java:543  | Created scores: [{Score 1}]
+2026-02-23 10:55:14,148 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | HEADERS
+2026-02-23 10:55:14,365 INFO [CharlieChaplin_page1]      BasicClassifier.java:286  | Classifier loaded XML norms.
+2026-02-23 10:55:14,367 INFO [CharlieChaplin_page1]   AbstractClassifier.java:396  | Classifier data loaded from default uri jar:file:/C:/Program%20Files/Audiveris/app/audiveris.jar!/res/basic-classifier.zip
+2026-02-23 10:55:15,398 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | STEM_SEEDS
+2026-02-23 10:55:15,448 INFO [CharlieChaplin_page1]        StemSeedsStep.java:86   | stem(2 max:3)
+2026-02-23 10:55:15,497 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | BEAMS
+2026-02-23 10:55:18,431 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | LEDGERS
+2026-02-23 10:55:18,837 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | HEADS
+2026-02-23 10:55:22,330 INFO [CharlieChaplin_page1]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_BLACK[L:-0.5,R:-0.5]}
+2026-02-23 10:55:22,331 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | STEMS
+2026-02-23 10:55:22,500 INFO [CharlieChaplin_page1]           BeamLinker.java:1729 | Not linking shorter BeamInter#1092{(0.379/0.810) BEAM}
+2026-02-23 10:55:22,501 INFO [CharlieChaplin_page1]           BeamLinker.java:1729 | Not linking shorter BeamInter#1097{(0.397/0.820) BEAM}
+2026-02-23 10:55:22,858 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | REDUCTION
+2026-02-23 10:55:22,947 INFO [CharlieChaplin_page1]        ReductionStep.java:105  | Stems free length median value: 62 pixels, 3.4 interlines
+2026-02-23 10:55:22,952 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | CUE_BEAMS
+2026-02-23 10:55:22,953 INFO [CharlieChaplin_page1]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-02-23 10:55:22,953 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | TEXTS
+2026-02-23 10:55:23,093 WARN [CharlieChaplin_page1]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-02-23 10:55:23,093 INFO [CharlieChaplin_page1]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-02-23 10:55:23,100 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | MEASURES
+2026-02-23 10:55:23,108 INFO [CharlieChaplin_page1]                 Page.java:307  | 33 raw measures: [8 in system#1, 4 in system#2, 3 in system#3, 3 in system#4, 3 in system#5, 4 in system#6, 4 in system#7, 2 in system#8, 2 in system#9]
+2026-02-23 10:55:23,108 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | CHORDS
+2026-02-23 10:55:23,121 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | CURVES
+2026-02-23 10:55:24,147 INFO [CharlieChaplin_page1]         SlursBuilder.java:240  | Slurs: 26
+2026-02-23 10:55:24,213 INFO [CharlieChaplin_page1]      SegmentsBuilder.java:155  | Segments: 71
+2026-02-23 10:55:24,220 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | SYMBOLS
+2026-02-23 10:55:27,043 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | LINKS
+2026-02-23 10:55:27,083 INFO [CharlieChaplin_page1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#6735{(0.125) staff:7 QUINDICESIMA ALTA}
+2026-02-23 10:55:27,089 INFO [CharlieChaplin_page1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#6861{(0.194) staff:8 QUINDICESIMA BASSA}
+2026-02-23 10:55:27,093 INFO [CharlieChaplin_page1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7013{(0.194) staff:9 QUINDICESIMA ALTA}
+2026-02-23 10:55:27,093 INFO [CharlieChaplin_page1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7028{(0.132) staff:9 QUINDICESIMA ALTA}
+2026-02-23 10:55:27,100 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | RHYTHMS
+2026-02-23 10:55:27,120 INFO [CharlieChaplin_page1]                Voice.java:257  | Measure{#8} Voice{#1 excess:3/8} too long
+2026-02-23 10:55:27,120 INFO [CharlieChaplin_page1]          StackRhythm.java:224  | S1 MeasureStack#8 no correct rhythm
+2026-02-23 10:55:27,125 INFO [CharlieChaplin_page1]                Voice.java:257  | Measure{#11} Voice{#1 excess:1/8} too long
+2026-02-23 10:55:27,125 INFO [CharlieChaplin_page1]          StackRhythm.java:224  | S2 MeasureStack#11 no correct rhythm
+2026-02-23 10:55:27,149 INFO [CharlieChaplin_page1]       StepMonitoring.java:98   | PAGE
+2026-02-23 10:55:27,153 INFO [CharlieChaplin_page1]                Voice.java:257  | Measure{#8} Voice{#1 excess:3/8} too long
+2026-02-23 10:55:27,153 INFO [CharlieChaplin_page1]                Voice.java:257  | Measure{#11} Voice{#1 excess:1/8} too long
+2026-02-23 10:55:27,158 INFO [CharlieChaplin_page1]                 Book.java:2596 | Book{CharlieChaplin_page1} storing
+2026-02-23 10:55:27,211 INFO [CharlieChaplin_page1]                 Book.java:2577 | Stored /book.xml
+2026-02-23 10:55:27,349 INFO [CharlieChaplin_page1]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-02-23 10:55:28,073 INFO [CharlieChaplin_page1]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-02-23 10:55:28,074 INFO [CharlieChaplin_page1]                 Book.java:2537 | Book stored as C:\Users\nicol\Downloads\musique charlie\CharlieChaplin_page1.omr
+2026-02-23 10:55:28,078 INFO [CharlieChaplin_page1]            SheetStub.java:1660 | Disposed sheet
+2026-02-23 10:55:28,112 INFO [CharlieChaplin_page1]                 Book.java:2064 | End of Stub#1
+2026-02-23 10:55:28,112 INFO [CharlieChaplin_page1]                 Book.java:2071 | Book processed.
+2026-02-23 10:55:28,648 INFO [CharlieChaplin_page1]            SheetStub.java:997  | Loaded /sheet#1/sheet#1.xml
+2026-02-23 10:55:28,987 INFO [CharlieChaplin_page1]      PartwiseBuilder.java:2688 | Exporting sheet(s): [#1]
+2026-02-23 10:55:29,082 INFO [CharlieChaplin_page1]        ScoreExporter.java:164  | Score CharlieChaplin_page1 exported to C:\Users\nicol\Downloads\musique charlie\CharlieChaplin_page1.mxl
+2026-02-23 10:55:29,135 INFO [CharlieChaplin_page1]                Score.java:181  | Closing {Score 1}

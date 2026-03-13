@@ -1,0 +1,597 @@
+[
+  {
+    "time": 20.0,
+    "text": "Tu",
+    "space_after": true
+  },
+  {
+    "time": 20.27,
+    "text": "as",
+    "space_after": true
+  },
+  {
+    "time": 20.8,
+    "text": "l'air",
+    "space_after": true
+  },
+  {
+    "time": 21.34,
+    "text": "d'un",
+    "space_after": true
+  },
+  {
+    "time": 21.88,
+    "text": "va",
+    "space_after": false
+  },
+  {
+    "time": 22.95,
+    "text": "ga",
+    "space_after": false
+  },
+  {
+    "time": 23.48,
+    "text": "bond",
+    "space_after": true
+  },
+  {
+    "time": 23.75,
+    "text": "a",
+    "space_after": false
+  },
+  {
+    "time": 24.29,
+    "text": "vec",
+    "space_after": true
+  },
+  {
+    "time": 24.55,
+    "text": "ton",
+    "space_after": true
+  },
+  {
+    "time": 25.09,
+    "text": "grand",
+    "space_after": true
+  },
+  {
+    "time": 26.16,
+    "text": "pan",
+    "space_after": false
+  },
+  {
+    "time": 26.43,
+    "text": "ta",
+    "space_after": false
+  },
+  {
+    "time": 26.7,
+    "text": "lon",
+    "space_after": true
+  },
+  {
+    "time": 26.96,
+    "text": "ta",
+    "space_after": true
+  },
+  {
+    "time": 27.5,
+    "text": "canne",
+    "space_after": true
+  },
+  {
+    "time": 28.04,
+    "text": "ton",
+    "space_after": true
+  },
+  {
+    "time": 28.84,
+    "text": "cha",
+    "space_after": false
+  },
+  {
+    "time": 29.91,
+    "text": "peau",
+    "space_after": true
+  },
+  {
+    "time": 30.71,
+    "text": "me",
+    "space_after": false
+  },
+  {
+    "time": 30.85,
+    "text": "lon",
+    "space_after": true
+  },
+  {
+    "time": 30.98,
+    "text": "drôle",
+    "space_after": true
+  },
+  {
+    "time": 31.12,
+    "text": "de",
+    "space_after": true
+  },
+  {
+    "time": 31.25,
+    "text": "bon",
+    "space_after": false
+  },
+  {
+    "time": 31.52,
+    "text": "homme",
+    "space_after": true
+  },
+  {
+    "time": 31.79,
+    "text": "tout",
+    "space_after": true
+  },
+  {
+    "time": 32.05,
+    "text": "en",
+    "space_after": true
+  },
+  {
+    "time": 32.32,
+    "text": "noir",
+    "space_after": true
+  },
+  {
+    "time": 32.59,
+    "text": "et",
+    "space_after": true
+  },
+  {
+    "time": 32.72,
+    "text": "blanc",
+    "space_after": true
+  },
+  {
+    "time": 33.39,
+    "text": "haut",
+    "space_after": true
+  },
+  {
+    "time": 33.66,
+    "text": "comme",
+    "space_after": true
+  },
+  {
+    "time": 33.93,
+    "text": "trois",
+    "space_after": true
+  },
+  {
+    "time": 34.2,
+    "text": "pommes",
+    "space_after": true
+  },
+  {
+    "time": 34.46,
+    "text": "sur",
+    "space_after": true
+  },
+  {
+    "time": 34.73,
+    "text": "le",
+    "space_after": true
+  },
+  {
+    "time": 34.87,
+    "text": "grand",
+    "space_after": true
+  },
+  {
+    "time": 35.54,
+    "text": "é",
+    "space_after": false
+  },
+  {
+    "time": 35.8,
+    "text": "cran",
+    "space_after": true
+  },
+  {
+    "time": 36.07,
+    "text": "Tes",
+    "space_after": true
+  },
+  {
+    "time": 36.34,
+    "text": "vieil",
+    "space_after": false
+  },
+  {
+    "time": 36.61,
+    "text": "les",
+    "space_after": true
+  },
+  {
+    "time": 36.88,
+    "text": "chaus",
+    "space_after": false
+  },
+  {
+    "time": 37.01,
+    "text": "sures",
+    "space_after": true
+  },
+  {
+    "time": 37.68,
+    "text": "trou",
+    "space_after": false
+  },
+  {
+    "time": 37.95,
+    "text": "ées",
+    "space_after": true
+  },
+  {
+    "time": 38.21,
+    "text": "ves",
+    "space_after": false
+  },
+  {
+    "time": 38.48,
+    "text": "te",
+    "space_after": true
+  },
+  {
+    "time": 39.55,
+    "text": "courte",
+    "space_after": true
+  },
+  {
+    "time": 39.82,
+    "text": "et",
+    "space_after": true
+  },
+  {
+    "time": 40.09,
+    "text": "é",
+    "space_after": false
+  },
+  {
+    "time": 40.36,
+    "text": "tri",
+    "space_after": false
+  },
+  {
+    "time": 40.62,
+    "text": "quée",
+    "space_after": true
+  },
+  {
+    "time": 41.96,
+    "text": "La",
+    "space_after": true
+  },
+  {
+    "time": 42.23,
+    "text": "mous",
+    "space_after": false
+  },
+  {
+    "time": 42.5,
+    "text": "ta",
+    "space_after": false
+  },
+  {
+    "time": 42.77,
+    "text": "che",
+    "space_after": true
+  },
+  {
+    "time": 43.84,
+    "text": "bien",
+    "space_after": true
+  },
+  {
+    "time": 44.11,
+    "text": "tail",
+    "space_after": false
+  },
+  {
+    "time": 44.37,
+    "text": "lée",
+    "space_after": true
+  },
+  {
+    "time": 44.64,
+    "text": "do",
+    "space_after": false
+  },
+  {
+    "time": 44.91,
+    "text": "de",
+    "space_after": false
+  },
+  {
+    "time": 46.25,
+    "text": "li",
+    "space_after": false
+  },
+  {
+    "time": 46.52,
+    "text": "nant",
+    "space_after": true
+  },
+  {
+    "time": 46.79,
+    "text": "quand",
+    "space_after": true
+  },
+  {
+    "time": 47.05,
+    "text": "tu",
+    "space_after": true
+  },
+  {
+    "time": 47.32,
+    "text": "dé",
+    "space_after": false
+  },
+  {
+    "time": 47.59,
+    "text": "am",
+    "space_after": false
+  },
+  {
+    "time": 47.72,
+    "text": "bules",
+    "space_after": true
+  },
+  {
+    "time": 48.39,
+    "text": "te",
+    "space_after": true
+  },
+  {
+    "time": 48.66,
+    "text": "dan",
+    "space_after": false
+  },
+  {
+    "time": 48.93,
+    "text": "di",
+    "space_after": false
+  },
+  {
+    "time": 49.2,
+    "text": "nant",
+    "space_after": true
+  },
+  {
+    "time": 49.46,
+    "text": "un",
+    "space_after": true
+  },
+  {
+    "time": 49.73,
+    "text": "peu",
+    "space_after": true
+  },
+  {
+    "time": 49.87,
+    "text": "ri",
+    "space_after": false
+  },
+  {
+    "time": 50.54,
+    "text": "di",
+    "space_after": false
+  },
+  {
+    "time": 50.8,
+    "text": "cule",
+    "space_after": true
+  },
+  {
+    "time": 51.07,
+    "text": "Char",
+    "space_after": false
+  },
+  {
+    "time": 51.34,
+    "text": "lie",
+    "space_after": true
+  },
+  {
+    "time": 51.61,
+    "text": "Cha",
+    "space_after": false
+  },
+  {
+    "time": 51.87,
+    "text": "plin",
+    "space_after": true
+  },
+  {
+    "time": 52.01,
+    "text": "de",
+    "space_after": false
+  },
+  {
+    "time": 52.68,
+    "text": "vant",
+    "space_after": true
+  },
+  {
+    "time": 52.95,
+    "text": "la",
+    "space_after": true
+  },
+  {
+    "time": 53.21,
+    "text": "ca",
+    "space_after": false
+  },
+  {
+    "time": 53.48,
+    "text": "mé",
+    "space_after": false
+  },
+  {
+    "time": 54.55,
+    "text": "ra",
+    "space_after": true
+  },
+  {
+    "time": 54.82,
+    "text": "sa",
+    "space_after": false
+  },
+  {
+    "time": 55.09,
+    "text": "crée",
+    "space_after": true
+  },
+  {
+    "time": 55.36,
+    "text": "bo",
+    "space_after": false
+  },
+  {
+    "time": 55.63,
+    "text": "bine",
+    "space_after": true
+  },
+  {
+    "time": 56.96,
+    "text": "sans",
+    "space_after": true
+  },
+  {
+    "time": 57.23,
+    "text": "pa",
+    "space_after": false
+  },
+  {
+    "time": 57.5,
+    "text": "roles",
+    "space_after": true
+  },
+  {
+    "time": 57.77,
+    "text": "au",
+    "space_after": true
+  },
+  {
+    "time": 58.84,
+    "text": "ci",
+    "space_after": false
+  },
+  {
+    "time": 57.7,
+    "text": "né",
+    "space_after": false
+  },
+  {
+    "time": 57.97,
+    "text": "ma",
+    "space_after": true
+  },
+  {
+    "time": 58.24,
+    "text": "Char",
+    "space_after": false
+  },
+  {
+    "time": 58.5,
+    "text": "lie",
+    "space_after": true
+  },
+  {
+    "time": 59.84,
+    "text": "Cha",
+    "space_after": false
+  },
+  {
+    "time": 60.11,
+    "text": "plin",
+    "space_after": true
+  },
+  {
+    "time": 60.38,
+    "text": "tout",
+    "space_after": true
+  },
+  {
+    "time": 60.65,
+    "text": "l'monde",
+    "space_after": true
+  },
+  {
+    "time": 61.45,
+    "text": "t'ap",
+    "space_after": false
+  },
+  {
+    "time": 61.72,
+    "text": "pelle",
+    "space_after": true
+  },
+  {
+    "time": 61.99,
+    "text": "Char",
+    "space_after": false
+  },
+  {
+    "time": 62.25,
+    "text": "lot",
+    "space_after": true
+  },
+  {
+    "time": 62.52,
+    "text": "dans",
+    "space_after": true
+  },
+  {
+    "time": 62.79,
+    "text": "tes",
+    "space_after": true
+  },
+  {
+    "time": 64.13,
+    "text": "films",
+    "space_after": true
+  },
+  {
+    "time": 64.4,
+    "text": "tu",
+    "space_after": true
+  },
+  {
+    "time": 64.67,
+    "text": "nous",
+    "space_after": true
+  },
+  {
+    "time": 64.93,
+    "text": "fais",
+    "space_after": true
+  },
+  {
+    "time": 65.74,
+    "text": "l'grand",
+    "space_after": true
+  },
+  {
+    "time": 66.0,
+    "text": "nu",
+    "space_after": false
+  },
+  {
+    "time": 66.27,
+    "text": "mé",
+    "space_after": false
+  },
+  {
+    "time": 66.54,
+    "text": "ro",
+    "space_after": true
+  }
+]
