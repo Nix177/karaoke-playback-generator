@@ -1344,7 +1344,7 @@ html_content = """<!DOCTYPE html>
 </body>
 </html>"""
 
-with open('karaoke_studio.html', 'w', encoding='utf-8') as f:
+with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html_content)
 
-print("Karaoke Studio created!")
+print("index.html created!")
