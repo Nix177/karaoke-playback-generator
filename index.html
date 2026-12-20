@@ -1050,6 +1050,7 @@
 
     function launchPlayer() {
         const win = window.open('', '_blank');
+        if(!win){ alert("Autorisez l’ouverture du lecteur ou utilisez l’export HTML."); return; }
         const playerHtml = generateExportHtml(state.audioUrl);
         win.document.open();
         win.document.write(playerHtml);
@@ -1057,13 +1058,14 @@
     }
 
     function generateExportHtml(dataOverride = null, projectName = "karaoke_final", startBallHidden = false) {
-        const audioSrc = state.audioFileName || "audio.mp3";
+        const audioSrc = typeof dataOverride==='string' && dataOverride.startsWith('blob:') ? dataOverride : encodeURIComponent(state.audioFileName || "audio.mp3");
         const displayTitle = projectName || state.audioFileName || 'Classe';
         return `<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Karaoké - ${displayTitle}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Karaoké - ${displayTitle.replaceAll('&','&amp;').replaceAll('<','&lt;')}</title>
     <style>
         body { 
             background: #000; 
@@ -1137,7 +1139,22 @@
             transition: 0.6s; 
             z-index: 1000; 
         }
-        #controls:hover { opacity: 1; }
+        #controls:hover,#controls:focus-within { opacity: 1; }
+        #controls {opacity:.82;flex-wrap:wrap;gap:6px;bottom:max(15px,env(safe-area-inset-bottom))}
+        #controls button{min-height:44px;touch-action:manipulation}
+        #controls button:focus-visible{outline:3px solid #facc15}
+        @media (max-width:760px),(max-height:470px){
+          #controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:calc(100% - 16px);left:8px;bottom:max(6px,env(safe-area-inset-bottom));gap:4px;opacity:1}
+          #controls button{padding:4px;font-size:clamp(12px,3.2vw,15px);background:#111827}
+          #viewport{margin-bottom:118px}
+          #progress-container{bottom:calc(110px + env(safe-area-inset-bottom))!important}
+          #track .line{font-size:clamp(1.1rem,5vw,2rem);overflow-wrap:anywhere}
+          #countdown{font-size:25vmin!important}
+        }
+        .stage-only #controls button:not(#stageBtn),.stage-only #progress-container{display:none}
+        .stage-only #controls{display:flex;justify-content:flex-end;width:calc(100% - 14px);pointer-events:none}
+        .stage-only #controls #stageBtn{pointer-events:auto}
+        .stage-only #viewport{margin-bottom:0}
         button { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 10px 18px; border-radius: 30px; cursor: pointer; backdrop-filter: blur(10px); font-size: 0.9rem; }
         button:hover { background: rgba(255,255,255,0.2); }
         button.active { background: #ef4444; border-color: #ef4444; }
@@ -1191,11 +1208,30 @@
         <button id="nextBtn" title="Ligne Suivante">⏭️</button>
         <button id="toggleBallBtn">🔴 Balle: ON</button>
         <button id="resetBtn">🔄 Recommencer</button>
+        <button id="stageBtn" aria-pressed="false">Plein écran</button>
     </div>
     <audio id="player" src="${audioSrc}"></audio>
     <script>
-        const data = ${JSON.stringify(state.lyricsData)};
+        const data = ${JSON.stringify(state.lyricsData).replaceAll("<","\\u003c")};
         const player = document.getElementById('player');
+        const stage=document.getElementById('stageBtn');
+        function view(on){
+            document.body.classList.toggle('stage-only',on);
+            stage.setAttribute('aria-pressed',String(on));
+            stage.textContent=on?'Réduire':'Plein écran';
+            requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+        }
+        stage.onclick=async()=>{
+            if(document.fullscreenElement){await document.exitFullscreen();return}
+            if(document.body.classList.contains('stage-only')){view(false);return}
+            view(true);
+            try{await document.documentElement.requestFullscreen?.()}catch{}
+        };
+        document.addEventListener('fullscreenchange',()=>view(!!document.fullscreenElement));
+        window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)view(false)});
+        document.getElementById('viewport').onclick=()=>{
+            if(document.body.classList.contains('stage-only')) document.getElementById('playBtn').click();
+        };
         const track = document.getElementById('track');
         const ball = document.getElementById('ball');
         const countdownEl = document.getElementById('countdown');
@@ -1216,7 +1252,7 @@
                 const span = document.createElement('span');
                 span.className = 'syl';
                 span.id = lIdx + "-" + sIdx;
-                span.innerHTML = s.text + (s.space_after ? " " : "");
+                span.textContent = s.text + (s.space_after ? " " : "");
                 div.appendChild(span);
             });
             track.appendChild(div);
@@ -1355,6 +1391,7 @@
             if (!window.ballEnabled) ball.style.display = 'none';
         };
         window.addEventListener('keydown', (e) => {
+            if(e.target.closest?.('button'))return;
             if(e.code === 'Space' || e.code === 'Enter') {
                 e.preventDefault();
                 if(player.paused) player.play(); else player.pause();
@@ -1393,7 +1430,7 @@
     // Update code template if name changes
     document.getElementById('projectNameInput').addEventListener('input', (e) => {
         const area = document.getElementById('exportArea');
-        area.value = generateExportHtml(null, e.target.value);
+        area.value = generateExportHtml(null, e.target.value, state.ballHidden);
     });
 
     document.getElementById('downloadBtn').addEventListener('click', () => {
