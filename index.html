@@ -181,6 +181,36 @@
         .export-box textarea { width: 80%; height: 60%; }
         
     </style>
+<style>
+
+#tapSync{min-height:48px;max-width:100%;touch-action:manipulation}
+#syncContent>div:first-of-type,#previewContent>div:first-of-type{flex-wrap:wrap}
+.step-pill:focus-visible{outline:3px solid #67e8f9}
+@media(max-width:860px){
+ body{height:auto;min-height:100dvh;overflow:auto}
+ header,header>div:last-child{flex-wrap:wrap;gap:8px!important}
+ header{padding:12px;gap:12px!important}
+ header>div:last-child{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ header :is(select,button){min-width:0;padding:6px!important;overflow-wrap:anywhere}
+ .studio-container{grid-template-columns:minmax(0,1fr);overflow:visible;gap:12px}
+ .sidebar,.workspace{overflow:visible;min-width:0;padding:14px;gap:12px}
+ .sidebar h2{margin:0;font-size:19px}
+ .sidebar .form-group{min-width:0}
+ .steps-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:stretch;padding:4px}
+ .step-pill{display:grid;place-items:center;padding:6px;text-align:center;font-size:13px;overflow-wrap:anywhere}
+ .canvas-area{padding:8px;min-height:45dvh;min-width:0}
+ .calibration-view{padding:6px;box-sizing:border-box;max-height:58dvh;overflow-y:auto}
+ .cal-line{font-size:1.35rem;overflow-wrap:anywhere}
+ .cal-line.active{transform:none}
+ .bottom-bar{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;height:auto;padding:8px 10px max(8px,env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5}
+ #mainAudio{width:100%;max-width:100%}
+ #tapSync{width:100%}
+ textarea,input,select{min-width:0;max-width:100%;box-sizing:border-box;font-size:16px}
+ button,select,.step-pill{min-height:44px;touch-action:manipulation}
+ .export-box{position:fixed;z-index:10;overflow:auto;justify-content:safe center}
+ .export-box>div{flex-wrap:wrap}
+}
+</style>
 </head>
 <body>
 
@@ -281,6 +311,7 @@
 </div>
 
 <div class="bottom-bar">
+    <button type="button" id="tapSync" hidden>Marquer la syllabe</button>
     <audio id="mainAudio" controls></audio>
 </div>
 
@@ -468,6 +499,7 @@
     window.addEventListener('DOMContentLoaded', loadState);
 
     function updateUI() {
+        document.getElementById('tapSync').textContent=({fr:"Marquer la syllabe",de:"Silbe markieren",it:"Segna la sillaba",es:"Marcar sílaba",en:"Mark syllable"})[state.langU] || "Marquer la syllabe";
         document.querySelectorAll('[data-i18n]').forEach(el => {
             el.innerHTML = t(el.getAttribute('data-i18n'));
         });
@@ -702,6 +734,8 @@
         mainAudio.pause();
         mainAudio.playbackRate = 1.0;
         state.currentStep = step;
+        document.getElementById('tapSync').hidden = step !== 'sync';
+        if(matchMedia('(max-width:860px)').matches) document.querySelector('.workspace').scrollIntoView({block:'start'});
         document.querySelectorAll('.step-pill').forEach(p => p.classList.remove('active'));
         document.querySelector(`[data-step="${step}"]`).classList.add('active');
         
@@ -728,6 +762,8 @@
         container.innerHTML = `<h3>${t('sync_title')}</h3>
         <p>${t('sync_desc')} Ou annulez avec RETOUR ARRIÈRE.</p>
         <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+            <output id="sync-count" style="align-self:center;font-variant-numeric:tabular-nums"></output>
+            <button id="redo-line" class="secondary">${({fr:'Reprendre la ligne',en:'Retry line',es:'Repetir línea',it:'Ripeti riga',de:'Zeile wiederholen'})[state.langU] || 'Retry line'}</button>
             <button id="btnUndo" class="secondary">⬅️ Annuler (Retour Arr.)</button>
             <button id="btnSpeed" class="secondary">Vitesse: 1.0x</button>
             <button id="btnResetSync" style="background: var(--danger);">Recommencer</button>
@@ -745,7 +781,7 @@
                 const span = document.createElement('span');
                 span.className = 'cal-syl';
                 span.id = `sync-syl-${lIdx}-${sIdx}`;
-                span.innerHTML = syl.text + (syl.space_after ? "&nbsp;" : "");
+                span.textContent = syl.text + (syl.space_after ? "\u00a0" : "");
                 div.appendChild(span);
                 
                 state.flatSyllables.push({
@@ -757,12 +793,27 @@
             });
             container.appendChild(div);
         });
+        const firstMissing = state.flatSyllables.findIndex(s => !(s.data.time > 0));
+        state.syncIndex = firstMissing < 0 ? state.flatSyllables.length : firstMissing;
+        if (state.syncIndex && mainAudio.readyState) mainAudio.currentTime = state.flatSyllables[state.syncIndex-1].data.time;
         updateSyncHighlight();
         setTimeout(cacheSyllablePositions, 100);
     }
 
     document.addEventListener('click', (e) => {
-        if (e.target.id === 'btnUndo') {
+        if (e.target.id === 'redo-line') {
+            const all = state.flatSyllables;
+            if (!all.length) return;
+            const last = Math.max(0,state.syncIndex-1);
+            const start = all.findIndex(s => s.lIdx === all[last].lIdx);
+            const fromTime = Math.max(0,all[start].data.time-1);
+            mainAudio.pause();
+            for (let i=start;i<=last;i++) all[i].data.time=0;
+            state.syncIndex=start;
+            mainAudio.currentTime=fromTime;
+            updateSyncHighlight();
+            saveState();
+        } else if (e.target.id === 'btnUndo') {
             undoSync();
         } else if (e.target.id === 'btnSpeed') {
             const speeds = [1.0, 0.75, 0.5];
@@ -805,12 +856,17 @@
                 mainAudio.currentTime = 0;
             }
             updateSyncHighlight();
+            saveState();
         }
     }
 
     function updateSyncHighlight() {
+        document.getElementById('sync-count').textContent = state.syncIndex+' / '+state.flatSyllables.length;
+        document.getElementById('redo-line').disabled = !state.syncIndex;
         state.flatSyllables.forEach((s, idx) => {
             s.el.classList.toggle('active', idx === state.syncIndex);
+            s.el.classList.toggle('synced', idx < state.syncIndex);
+            if (idx >= state.syncIndex) {s.el.style.color='';s.el.style.textShadow='';}
         });
         
         if (state.flatSyllables[state.syncIndex]) {
@@ -822,22 +878,13 @@
         }
     }
 
-    window.addEventListener('keydown', (e) => {
-        if (e.code === 'Enter') {
-            e.preventDefault();
-            if (mainAudio.paused) mainAudio.play();
-            else mainAudio.pause();
-        }
-
-        if (state.currentStep === 'sync') {
-            if (e.code === 'Backspace') {
-                e.preventDefault();
-                undoSync();
-            } else if (e.code === 'Space') {
-                e.preventDefault();
+    function markSyllable(){
+        if(state.currentStep!=='sync') return;
                 if (state.syncIndex < state.flatSyllables.length) {
                     const item = state.flatSyllables[state.syncIndex];
-                    item.data.time = parseFloat(mainAudio.currentTime.toFixed(2));
+                    const previous=state.flatSyllables[state.syncIndex-1]?.data.time || 0;
+                    if(mainAudio.currentTime+0.01 < previous){mainAudio.currentTime=previous;return;}
+                    item.data.time = Math.max(0.001, previous, Number(mainAudio.currentTime.toFixed(3)));
                     item.el.classList.add('synced');
                     item.el.style.color = 'var(--success)';
                     item.el.style.textShadow = '0 0 10px var(--success)';
@@ -851,6 +898,29 @@
                         switchStep('preview');
                     }
                 }
+    }
+    document.getElementById('tapSync').onclick=markSyllable;
+    document.querySelectorAll('.step-pill').forEach(pill=>{
+        pill.tabIndex=0;
+        pill.setAttribute('role','button');
+        pill.onkeydown=e=>{if(e.key==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();pill.click();}};
+    });
+    window.addEventListener('keydown', (e) => {
+        if(e.target.closest?.('input,select,textarea,audio,[contenteditable]') || e.defaultPrevented) return;
+        if(e.target.closest?.('button') && e.code==='Enter') return;
+        if (e.code === 'Enter') {
+            e.preventDefault();
+            if (mainAudio.paused) mainAudio.play();
+            else mainAudio.pause();
+        }
+
+        if (state.currentStep === 'sync') {
+            if (e.code === 'Backspace') {
+                e.preventDefault();
+                undoSync();
+            } else if (e.code === 'Space') {
+                e.preventDefault();
+                if(!e.repeat) markSyllable();
             }
         }
     });
@@ -891,7 +961,7 @@
                 const span = document.createElement('span');
                 span.className = 'cal-syl';
                 span.id = `prev-syl-${lIdx}-${syl.sIdx || sIdx}`;
-                span.innerHTML = syl.text + (syl.space_after ? "&nbsp;" : "");
+                span.textContent = syl.text + (syl.space_after ? "\u00a0" : "");
                 div.appendChild(span);
             });
             container.appendChild(div);
